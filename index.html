@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holi Kosmetologia & Masaż — Elbląg</title>
+  <meta name="description" content="Gabinet kosmetologii i masażu w Elblągu. Ponad 13 lat doświadczenia. Zarezerwuj online przez Fresha." />
+  <meta property="og:title" content="Holi Kosmetologia & Masaż — Elbląg" />
+  <meta property="og:description" content="Autorskie zabiegi dopasowane indywidualnie. 13+ lat doświadczenia. Rezerwacja online." />
+  <meta property="og:type" content="website" />
+
+  <!-- FRESHA: podmień na swój link do rezerwacji -->
+  <!-- https://www.fresha.com/book-now/TWOJ-SALON -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-io:     cubic-bezier(0.77, 0, 0.175, 1);
+      --bg:          #F8F5F1;
+      --surface:     #FFFFFF;
+      --surface-2:   #F2ECE6;
+      --accent:      #C4956A;
+      --accent-dk:   #A67B54;
+      --accent-soft: #EDE0D4;
+      --text:        #1A1614;
+      --muted:       #8A7A72;
+      --border:      #E4DDD7;
+      --font-serif:  'Cormorant Garamond', Georgia, serif;
+      --font-sans:   'Inter', system-ui, sans-serif;
+      --max-w:       1200px;
+      --py:          96px;
+      --r:           12px;
+      --r-lg:        20px;
+      --r-pill:      9999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    blockquote { font-style: normal; }
+
+    .label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; line-height: 1.1; }
+    h1 { font-size: clamp(48px, 7vw, 88px); font-weight: 300; }
+    h2 { font-size: clamp(32px, 4.5vw, 54px); }
+    h3 { font-size: 22px; }
+    em { font-style: italic; color: var(--accent); }
+    p  { font-size: 15px; color: var(--muted); line-height: 1.75; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    .section { padding: var(--py) 0; }
+    .section-header {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .section-title { color: var(--text); }
+    .section-sub { font-size: 16px; }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+      transition-delay: var(--delay, 0ms);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      padding: 12px 24px;
+      border-radius: var(--r-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 160ms var(--ease-out), background 160ms ease,
+                  border-color 160ms ease, box-shadow 200ms ease, color 160ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--text); color: #fff; }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        background: var(--accent);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 24px rgba(196,149,106,0.28);
+      }
+    }
+    .btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-ghost:hover { border-color: var(--text); color: var(--text); }
+    }
+    .btn-nav { background: var(--text); color: #fff; padding: 9px 20px; font-size: 13px; }
+    .btn-lg  { padding: 15px 32px; font-size: 15px; }
+    .btn-full { width: 100%; justify-content: center; }
+
+    /* Nav */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      border-bottom: 1px solid transparent;
+      transition: background 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+    }
+    .nav.scrolled {
+      background: rgba(248,245,241,0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--border);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    .nav-logo { font-family: var(--font-serif); font-size: 26px; font-weight: 500; letter-spacing: 0.06em; flex-shrink: 0; }
+    .nav-links { display: flex; gap: 28px; flex: 1; }
+    .nav-links a { font-size: 14px; color: var(--muted); transition: color 160ms ease; }
+    @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--text); } }
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      margin-left: auto;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 220ms var(--ease-out), opacity 220ms ease;
+    }
+    .nav-toggle.open span:first-child { transform: rotate(45deg) translate(4.5px, 4.5px); }
+    .nav-toggle.open span:last-child  { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+    .nav-mobile {
+      display: none;
+      padding: 20px 24px 28px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-mobile.open { display: block; }
+    .nav-mobile ul { margin-bottom: 20px; }
+    .nav-mobile ul li + li { border-top: 1px solid var(--border); }
+    .nav-mobile ul a { display: block; padding: 13px 0; font-size: 16px; color: var(--text); }
+
+    /* Hero */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px 24px 64px;
+    }
+    .hero-content { display: flex; flex-direction: column; gap: 22px; }
+    .hero-title { margin: 6px 0 0; }
+    .hero-sub { font-size: 17px; max-width: 440px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .stat { display: flex; flex-direction: column; gap: 4px; }
+    .stat-num { font-family: var(--font-serif); font-size: 28px; font-weight: 500; color: var(--text); line-height: 1; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-div { width: 1px; height: 36px; background: var(--border); }
+    .hero-visual { position: relative; height: 500px; }
+    .hero-blob {
+      position: absolute;
+      inset: 30px 0 30px 30px;
+      border-radius: 40% 60% 65% 35% / 40% 45% 55% 60%;
+      background: linear-gradient(140deg, var(--accent-soft) 0%, #e8d0c0 100%);
+      animation: blob 9s ease-in-out infinite;
+    }
+    @keyframes blob {
+      0%,100% { border-radius: 40% 60% 65% 35% / 40% 45% 55% 60%; }
+      33%      { border-radius: 65% 35% 45% 55% / 35% 60% 40% 65%; }
+      66%      { border-radius: 30% 70% 55% 45% / 55% 35% 65% 45%; }
+    }
+    .hero-card {
+      position: absolute;
+      bottom: 36px;
+      left: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    }
+    .hero-card-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--r);
+      background: linear-gradient(135deg, var(--accent-soft), var(--accent));
+      flex-shrink: 0;
+    }
+    .hero-card strong { display: block; font-size: 14px; font-weight: 500; color: var(--text); }
+    .hero-card span   { font-size: 12px; color: var(--muted); }
+    .hero-badge {
+      position: absolute;
+      top: 36px;
+      right: 0;
+      background: var(--text);
+      color: #fff;
+      border-radius: var(--r-pill);
+      padding: 9px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+    }
+    .hero-badge svg { color: #F5D063; }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 250ms var(--ease-out), box-shadow 250ms var(--ease-out), border-color 250ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.07); border-color: var(--accent-soft); }
+    }
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--r);
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-dk);
+    }
+    .service-card h3 { font-size: 21px; color: var(--text); }
+    .service-card p  { font-size: 14px; line-height: 1.7; }
+    .services-cta { text-align: center; margin-top: 48px; }
+
+    /* About */
+    .about-section { background: var(--surface-2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-visual { display: flex; flex-direction: column; gap: 16px; }
+    .about-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: var(--r-lg);
+      background: linear-gradient(150deg, var(--accent-soft) 0%, #d8c2b0 100%);
+    }
+    .about-creds { display: flex; flex-direction: column; gap: 10px; }
+    .about-cred {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 12px 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .cred-icon { font-size: 20px; flex-shrink: 0; }
+    .about-cred strong { display: block; font-size: 13px; font-weight: 500; color: var(--text); }
+    .about-cred span   { font-size: 12px; color: var(--muted); }
+    .about-text { display: flex; flex-direction: column; gap: 18px; }
+    .cred-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cred-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+    .cred-list li::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Why */
+    .why-section { background: var(--text); padding: var(--py) 0; }
+    .why-section .label { color: var(--accent); }
+    .why-section .section-title { color: #fff; }
+    .why-section em { color: var(--accent); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .why-item { background: var(--text); padding: 48px 36px; display: flex; flex-direction: column; gap: 14px; }
+    .why-num { font-family: var(--font-serif); font-size: 52px; font-weight: 300; color: var(--accent); line-height: 1; }
+    .why-item h3 { font-size: 21px; color: #fff; }
+    .why-item p  { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.75; }
+
+    /* Reviews */
+    .stars-row { display: flex; align-items: center; gap: 12px; justify-content: center; }
+    .stars { display: flex; gap: 3px; }
+    .stars svg { width: 20px; height: 20px; color: #F5D063; }
+    .stars-label { font-size: 14px; color: var(--muted); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 250ms var(--ease-out), box-shadow 250ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .review-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.07); }
+    }
+    .review-stars { color: #F5D063; font-size: 18px; letter-spacing: 2px; }
+    .review-card blockquote { font-size: 14px; color: var(--muted); line-height: 1.75; flex: 1; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-dk);
+      font-size: 15px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .review-author strong { display: block; font-size: 14px; font-weight: 500; color: var(--text); }
+    .review-author span   { font-size: 12px; color: var(--muted); }
+
+    /* Booking CTA */
+    .booking-section { background: var(--accent-soft); padding: var(--py) 0; }
+    .booking-inner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .booking-inner h2 { color: var(--text); }
+    .booking-inner > p { max-width: 460px; }
+    .booking-note { font-size: 14px; margin-top: -8px; }
+    .booking-note a { color: var(--accent-dk); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; }
+    .contact-item { display: flex; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+    .contact-item:first-child { padding-top: 0; }
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--r);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .contact-item strong { display: block; font-size: 12px; font-weight: 500; color: var(--text); margin-bottom: 4px; letter-spacing: 0.04em; }
+    .contact-item span, .contact-item a { font-size: 15px; color: var(--muted); }
+    .contact-item a { transition: color 160ms ease; }
+    @media (hover: hover) and (pointer: fine) { .contact-item a:hover { color: var(--accent); } }
+    .social-links { display: flex; gap: 16px; }
+    .social-links a { font-size: 15px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; transition: color 160ms ease; }
+    @media (hover: hover) and (pointer: fine) { .social-links a:hover { color: var(--accent-dk); } }
+    .map-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+    .map-pin { color: var(--border); }
+    .map-inner p { color: var(--muted); font-size: 16px; }
+    .map-inner strong { color: var(--text); }
+
+    /* Footer */
+    .footer { background: var(--text); padding: 48px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    .footer-brand { display: flex; flex-direction: column; gap: 6px; }
+    .footer-logo { font-family: var(--font-serif); font-size: 24px; font-weight: 500; color: #fff; letter-spacing: 0.06em; }
+    .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.38); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,0.46); transition: color 160ms ease; }
+    @media (hover: hover) and (pointer: fine) { .footer-links a:hover { color: rgba(255,255,255,0.86); } }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.28); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      :root { --py: 72px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 96px; gap: 40px; }
+      .hero-visual { height: 360px; order: -1; }
+      .about-grid  { grid-template-columns: 1fr; gap: 48px; }
+      .about-creds { flex-direction: row; flex-wrap: wrap; }
+      .about-cred  { flex: 1; min-width: 200px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .btn-nav { display: none; }
+      .nav-toggle { display: flex; }
+      .services-grid, .reviews-grid, .why-grid { grid-template-columns: 1fr; }
+      .why-item { padding: 32px 24px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 24px; }
+    }
+    @media (max-width: 480px) {
+      :root { --py: 56px; }
+      .hero-stats { gap: 16px; }
+      .stat-num { font-size: 22px; }
+      .hero-badge { right: 0; font-size: 12px; }
+      .hero-card { bottom: 16px; left: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { transition: opacity 300ms ease; transform: none; }
+      .hero-blob { animation: none; }
+      .btn { transition: background 160ms ease, color 160ms ease; }
+      .service-card, .review-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Holi</a>
+      <ul class="nav-links">
+        <li><a href="#uslugi">Usługi</a></li>
+        <li><a href="#o-nas">O nas</a></li>
+        <li><a href="#opinie">Opinie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <a href="https://www.fresha.com" target="_blank" rel="noopener" class="btn btn-nav">Zarezerwuj</a>
+      <button class="nav-toggle" aria-label="Otwórz menu" aria-expanded="false" id="navToggle">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile" aria-hidden="true">
+      <ul>
+        <li><a href="#uslugi">Usługi</a></li>
+        <li><a href="#o-nas">O nas</a></li>
+        <li><a href="#opinie">Opinie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <a href="https://www.fresha.com" target="_blank" rel="noopener" class="btn btn-primary btn-full">Zarezerwuj online</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <span class="label reveal">Elbląg · Oboźna 14A</span>
+      <h1 class="hero-title reveal">Zadbaj<br /><em>o siebie.</em></h1>
+      <p class="hero-sub reveal">Gabinet kosmetologii i masażu. Ponad 13&nbsp;lat doświadczenia.<br/>Autorskie zabiegi dopasowane indywidualnie do&nbsp;Ciebie.</p>
+      <div class="hero-actions reveal" style="--delay:60ms">
+        <a href="https://www.fresha.com" target="_blank" rel="noopener" class="btn btn-primary">Zarezerwuj wizytę</a>
+        <a href="#uslugi" class="btn btn-ghost">Zobacz usługi</a>
+      </div>
+      <div class="hero-stats reveal" style="--delay:120ms">
+        <div class="stat">
+          <span class="stat-num">13+</span>
+          <span class="stat-label">lat doświadczenia</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num">5,0</span>
+          <span class="stat-label">ocena Google</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">indywidualne podejście</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-blob"></div>
+      <div class="hero-card">
+        <div class="hero-card-avatar"></div>
+        <div>
+          <strong>Justyna Urbaniak</strong>
+          <span>Kosmetolog Medyczny</span>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        5,0 · 14 opinii
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section class="section" id="uslugi">
+    <div class="container">
+      <header class="section-header">
+        <span class="label reveal">Nasze usługi</span>
+        <h2 class="section-title reveal">Kompleksowa pielęgnacja<br/><em>ciała i&nbsp;ducha</em></h2>
+        <p class="section-sub reveal" style="--delay:80ms">Szeroki zakres zabiegów dobranych do Twoich indywidualnych potrzeb.</p>
+      </header>
+      <div class="services-grid">
+        <article class="service-card reveal" style="--delay:0ms">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-1a6 6 0 0 1 12 0v1"/></svg>
+          </div>
+          <h3>Zabiegi na Twarz</h3>
+          <p>Oczyszczanie, peelingi, nawilżanie i&nbsp;anti-aging. Dobrane precyzyjnie do&nbsp;Twojej skóry.</p>
+        </article>
+        <article class="service-card reveal" style="--delay:80ms">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div>
+          <h3>Masaż Relaksacyjny</h3>
+          <p>Klasyczny, aromaterapia, gorące kamienie. Głęboki relaks i&nbsp;pełne odprężenie.</p>
+        </article>
+        <article class="service-card reveal" style="--delay:160ms">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Masaż Leczniczy</h3>
+          <p>Tkanki głębokie, sportowy, rehabilitacyjny. Likwidacja bólu i&nbsp;napięć mięśniowych.</p>
+        </article>
+        <article class="service-card reveal" style="--delay:0ms">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Mezoterapia</h3>
+          <p>Iniekcje witaminowe, kwas hialuronowy, koktajle odmładzające. Widoczne efekty.</p>
+        </article>
+        <article class="service-card reveal" style="--delay:80ms">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          </div>
+          <h3>Depilacja</h3>
+          <p>Woskiem i metodą cukrowania. Gładka skóra nawet w&nbsp;trudno dostępnych miejscach.</p>
+        </article>
+        <article class="service-card reveal" style="--delay:160ms">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/><path d="M8 12s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h3>Pielęgnacja Ciała</h3>
+          <p>Peelingi, owijania, zabiegi wyszczuplające i&nbsp;ujędrniające. Regeneracja skóry.</p>
+        </article>
+      </div>
+      <div class="services-cta reveal">
+        <a href="https://www.fresha.com" target="_blank" rel="noopener" class="btn btn-primary">Zarezerwuj zabieg</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section class="section about-section" id="o-nas">
+    <div class="container about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img"></div>
+        <div class="about-creds">
+          <div class="about-cred">
+            <span class="cred-icon" aria-hidden="true">🎓</span>
+            <div>
+              <strong>Kosmetologia Medyczna</strong>
+              <span>Kraków</span>
+            </div>
+          </div>
+          <div class="about-cred">
+            <span class="cred-icon" aria-hidden="true">🇬🇧</span>
+            <div>
+              <strong>London Wellness Academy</strong>
+              <span>Londyn</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="label reveal">O&nbsp;mnie</span>
+        <h2 class="section-title reveal">Justyna Urbaniak<br/><em>Kosmetolog Medyczny</em></h2>
+        <p class="reveal" style="--delay:40ms">Gabinet kosmetologii i masażu to przestrzeń, którą stworzyłam by zadbać o Twoją urodę, samopoczucie i&nbsp;zdrowie.</p>
+        <p class="reveal" style="--delay:80ms">Ponad 13 lat doświadczenia w najlepszych gabinetach i ośrodkach SPA w kraju i zagranicą pozwala mi pracować nieszablonowo — z&nbsp;autorskimi rozwiązaniami dopasowanymi indywidualnie do każdego problemu.</p>
+        <ul class="cred-list reveal" style="--delay:120ms">
+          <li>Absolwentka Kosmetologii Medycznej w Krakowie</li>
+          <li>London Wellness Academy, Londyn</li>
+          <li>13+ lat w najlepszych gabinetach i SPA w Polsce i&nbsp;zagranicą</li>
+          <li>Autorskie protokoły zabiegowe</li>
+        </ul>
+        <a href="https://www.fresha.com" target="_blank" rel="noopener" class="btn btn-primary reveal" style="--delay:160ms">Umów się do&nbsp;mnie</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHY ── -->
+  <section class="why-section">
+    <div class="container">
+      <header class="section-header">
+        <span class="label reveal">Dlaczego Holi?</span>
+        <h2 class="section-title reveal">Twoje dobro<br/><em>na pierwszym miejscu</em></h2>
+      </header>
+      <div class="why-grid">
+        <div class="why-item reveal" style="--delay:0ms">
+          <span class="why-num">01</span>
+          <h3>Indywidualne podejście</h3>
+          <p>Każdy zabieg poprzedza szczegółowa konsultacja. Dobieramy rozwiązania idealnie dopasowane właśnie do Ciebie.</p>
+        </div>
+        <div class="why-item reveal" style="--delay:100ms">
+          <span class="why-num">02</span>
+          <h3>13 lat doświadczenia</h3>
+          <p>Wiedza zdobyta w najlepszych gabinetach w Polsce i Londynie. Profesjonalizm potwierdzony efektami.</p>
+        </div>
+        <div class="why-item reveal" style="--delay:200ms">
+          <span class="why-num">03</span>
+          <h3>Wyniki mówią same za siebie</h3>
+          <p>5,0 w Google od zadowolonych klientów. Wracają, bo efekty są widoczne i&nbsp;trwałe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── REVIEWS ── -->
+  <section class="section" id="opinie">
+    <div class="container">
+      <header class="section-header">
+        <span class="label reveal">Opinie klientów</span>
+        <h2 class="section-title reveal"><em>5,0</em> w&nbsp;Google</h2>
+        <div class="stars-row reveal" style="--delay:60ms">
+          <div class="stars" aria-label="5 gwiazdek">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span class="stars-label">14 opinii · wyłącznie 5 gwiazdek</span>
+        </div>
+      </header>
+      <div class="reviews-grid">
+        <article class="review-card reveal" style="--delay:0ms">
+          <div class="review-stars" aria-label="5 gwiazdek">★★★★★</div>
+          <blockquote>"Wspaniała atmosfera i profesjonalna obsługa. Justyna podchodzi do każdego klienta indywidualnie. Zabiegi przeprowadzone z najwyższą starannością. Gorąco polecam!"</blockquote>
+          <footer class="review-author">
+            <div class="review-avatar" aria-hidden="true">A</div>
+            <div><strong>Anna K.</strong><span>Stała klientka</span></div>
+          </footer>
+        </article>
+        <article class="review-card reveal" style="--delay:80ms">
+          <div class="review-stars" aria-label="5 gwiazdek">★★★★★</div>
+          <blockquote>"Masaż relaksacyjny to mój ulubiony rytuał co miesiąc. Justyna ma magiczne ręce! Po każdej wizycie czuję się zupełnie nowym człowiekiem."</blockquote>
+          <footer class="review-author">
+            <div class="review-avatar" aria-hidden="true">M</div>
+            <div><strong>Monika W.</strong><span>Klientka od 2 lat</span></div>
+          </footer>
+        </article>
+        <article class="review-card reveal" style="--delay:160ms">
+          <div class="review-stars" aria-label="5 gwiazdek">★★★★★</div>
+          <blockquote>"Pani Justyna jest bardzo kompetentna i posiada ogromną wiedzę. Zabiegi na twarz przyniosły niesamowite efekty. Wspaniałe miejsce w Elblągu."</blockquote>
+          <footer class="review-author">
+            <div class="review-avatar" aria-hidden="true">K</div>
+            <div><strong>Katarzyna P.</strong><span>Klientka gabinetu</span></div>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BOOKING CTA ── -->
+  <section class="booking-section">
+    <div class="container">
+      <div class="booking-inner reveal">
+        <span class="label">Rezerwacja online</span>
+        <h2>Czas na Ciebie.<br/><em>Zarezerwuj wizytę teraz.</em></h2>
+        <p>Łatwa rezerwacja przez Fresha — wybierz usługę, termin i&nbsp;potwierdź. Gotowe.</p>
+        <a href="https://www.fresha.com" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Zarezerwuj przez Fresha
+        </a>
+        <p class="booking-note">Lub zadzwoń: <a href="tel:793438218">793&nbsp;438&nbsp;218</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section class="section" id="kontakt">
+    <div class="container">
+      <header class="section-header">
+        <span class="label reveal">Kontakt</span>
+        <h2 class="section-title reveal">Znajdź nas<br/><em>w&nbsp;Elblągu</em></h2>
+      </header>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item reveal">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><strong>Adres</strong><span>Oboźna 14&nbsp;A, 82-300 Elbląg</span></div>
+          </div>
+          <div class="contact-item reveal" style="--delay:60ms">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.55a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div><strong>Telefon</strong><a href="tel:793438218">793&nbsp;438&nbsp;218</a></div>
+          </div>
+          <div class="contact-item reveal" style="--delay:120ms">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2H3v16h5l3 3 3-3h7V2z"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="14" y2="14"/></svg>
+            </div>
+            <div>
+              <strong>Social media</strong>
+              <div class="social-links">
+                <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+                <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item reveal" style="--delay:180ms">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div><strong>Obsługiwany obszar</strong><span>Elbląg i okolice</span></div>
+          </div>
+        </div>
+        <div class="map-box reveal" style="--delay:80ms">
+          <div class="map-inner">
+            <div class="map-pin" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <p><strong>Oboźna 14&nbsp;A</strong><br/>82-300 Elbląg</p>
+            <a href="https://maps.google.com/?q=Obo%C5%BAna+14+A,+82-300+Elbl%C4%85g" target="_blank" rel="noopener" class="btn btn-ghost">Otwórz w&nbsp;Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">Holi</span>
+        <p>Gabinet kosmetologii i masażu · Elbląg</p>
+      </div>
+      <nav class="footer-links" aria-label="Stopka">
+        <a href="#uslugi">Usługi</a>
+        <a href="#o-nas">O nas</a>
+        <a href="#opinie">Opinie</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="https://www.fresha.com" target="_blank" rel="noopener">Zarezerwuj</a>
+      </nav>
+      <p class="footer-copy">© 2024 Holi Kosmetologia & Masaż</p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    const navToggle = document.getElementById('navToggle');
+    const navMobile = document.getElementById('navMobile');
+    navToggle.addEventListener('click', () => {
+      const open = navMobile.classList.toggle('open');
+      navToggle.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open);
+      navMobile.setAttribute('aria-hidden', !open);
+    });
+    navMobile.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMobile.classList.remove('open');
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navMobile.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '-32px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        const id = anchor.getAttribute('href');
+        if (id === '#') return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 16;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
